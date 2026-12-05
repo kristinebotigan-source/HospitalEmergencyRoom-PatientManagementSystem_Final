@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 
 namespace MediCareHospitalSystem
 {
@@ -66,13 +65,9 @@ namespace MediCareHospitalSystem
             }
         }
 
-
-
-
         public bool IsEmpty()
         {
             return count == 0;
         }
-
     }
 }

@@ -1,41 +1,63 @@
-﻿using System;
-using System.Collections.Generic;
+﻿
+using System;
 
 namespace MediCareHospitalSystem
 {
     internal class MyPriorityQueue
     {
-        private List<Patient> patients = new List<Patient>();
+        private Patient[] patients;
+        private int count;
 
-        public void Enqueue(Patient patient)
+        public MyPriorityQueue(int capacity)
         {
-            patients.Add(patient);
+            if (capacity <= 0)
+                throw new ArgumentException("Capacity must be greater than zero.");
+
+            patients = new Patient[capacity];
+            count = 0;
+        }
+
+        public bool Enqueue(Patient patient)
+        {
+            if (patient == null || count == patients.Length)
+                return false;
+
+            int i = count - 1;
+
+            // Priority 1 is highest, followed by 2 and 3.
+            while (i >= 0 && patients[i].Priority > patient.Priority)
+            {
+                patients[i + 1] = patients[i];
+                i--;
+            }
+
+            patients[i + 1] = patient;
+            count++;
+
+            return true;
         }
 
         public Patient Dequeue()
         {
-            if (patients.Count == 0)
+            if (count == 0)
                 return null;
 
-            int highestIndex = 0;
+            Patient nextPatient = patients[0];
 
-            for (int i = 1; i < patients.Count; i++)
+            for (int i = 0; i < count - 1; i++)
             {
-                if (patients[i].Priority < patients[highestIndex].Priority)
-                {
-                    highestIndex = i;
-                }
+                patients[i] = patients[i + 1];
             }
 
-            Patient nextPatient = patients[highestIndex];
-            patients.RemoveAt(highestIndex);
+            count--;
+            patients[count] = null;
 
             return nextPatient;
         }
 
         public void Display()
         {
-            if (patients.Count == 0)
+            if (count == 0)
             {
                 Console.WriteLine("No emergency patients waiting.");
                 return;
@@ -43,16 +65,24 @@ namespace MediCareHospitalSystem
 
             foreach (Patient patient in patients)
             {
-                Console.WriteLine(
-                    patient.PatientID + " - " +
-                    patient.Name + " - Priority: " +
-                    patient.Priority);
+                if (patient != null)
+                {
+                    Console.WriteLine(
+                        patient.PatientID + " - " +
+                        patient.Name + " - Priority: " +
+                        patient.Priority);
+                }
             }
         }
 
         public bool IsEmpty()
         {
-            return patients.Count == 0;
+            return count == 0;
+        }
+
+        public int Count
+        {
+            get { return count; }
         }
     }
 }
