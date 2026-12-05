@@ -66,7 +66,7 @@ namespace MediCareHospitalSystem
                         break;
 
                     case 7:
-                        Console.WriteLine("Search Patient feature is not available yet.");
+                        SearchPatientByID();
                         break;
 
                     case 8:
@@ -239,12 +239,34 @@ namespace MediCareHospitalSystem
             Console.WriteLine("\nTotal Patients: " + patientCount);
         }
 
+        static void SearchPatientByID()
+        {
+            Console.Write("Enter Patient ID: ");
+            string id = Console.ReadLine();
 
+            bool found = false;
 
+            for (int i = 0; i < patientCount; i++)
+            {
+                if (patients[i].PatientID == id)
+                {
+                    Console.WriteLine("\n=== PATIENT FOUND ===");
+                    Console.WriteLine("Patient ID: " + patients[i].PatientID);
+                    Console.WriteLine("Name: " + patients[i].Name);
+                    Console.WriteLine("Age: " + patients[i].Age);
+                    Console.WriteLine("Gender: " + patients[i].Gender);
+                    Console.WriteLine("Complaint: " + patients[i].Complaint);
 
+                    found = true;
+                    break;
+                }
+            }
 
-
-
+            if (!found)
+            {
+                Console.WriteLine("Patient ID not found.");
+            }
+        }
         class Patient
         {
             public string PatientID { get; set; }
