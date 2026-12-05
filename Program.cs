@@ -7,6 +7,7 @@ namespace MediCareHospitalSystem
     {
         static Patient[] patients = new Patient[100];
         static int patientCount = 0;
+        static MyStack doctorHistory = new MyStack(100);
 
         static void Main(string[] args)
         {
@@ -61,7 +62,7 @@ namespace MediCareHospitalSystem
                         break;
 
                     case 6:
-                        Console.WriteLine("Doctor Action History feature is not available yet.");
+                        ManageDoctorHistory();
                         break;
 
                     case 7:
@@ -159,24 +160,81 @@ namespace MediCareHospitalSystem
             Console.WriteLine("Complaint: " + complaint);
             Console.WriteLine("========================================");
         }
-    }
-
-    class Patient
-    {
-        public string PatientID { get; set; }
-        public string Name { get; set; }
-        public int Age { get; set; }
-        public string Gender { get; set; }
-        public string Complaint { get; set; }
-
-        public Patient(string patientID, string name, int age,
-                       string gender, string complaint)
+        static void ManageDoctorHistory()
         {
-            PatientID = patientID;
-            Name = name;
-            Age = age;
-            Gender = gender;
-            Complaint = complaint;
+            int choice;
+
+            do
+            {
+                Console.WriteLine("\n=== DOCTOR ACTION HISTORY ===");
+                Console.WriteLine("[1] Add Doctor Action");
+                Console.WriteLine("[2] Remove Latest Action");
+                Console.WriteLine("[3] View Latest Action");
+                Console.WriteLine("[4] Display All Actions");
+                Console.WriteLine("[5] Back to Main Menu");
+
+                Console.Write("Enter choice: ");
+
+                if (!int.TryParse(Console.ReadLine(), out choice))
+                {
+                    Console.WriteLine("Invalid input!");
+                    continue;
+                }
+
+                switch (choice)
+                {
+                    case 1:
+                        Console.Write("Enter doctor action: ");
+                        string action = Console.ReadLine();
+                        doctorHistory.Push(action);
+                        break;
+
+                    case 2:
+                        doctorHistory.Pop();
+                        break;
+
+                    case 3:
+                        doctorHistory.Peek();
+                        break;
+
+                    case 4:
+                        doctorHistory.Display();
+                        break;
+
+                    case 5:
+                        Console.WriteLine("Returning to main menu...");
+                        break;
+
+                    default:
+                        Console.WriteLine("Invalid choice!");
+                        break;
+                }
+
+            } while (choice != 5);
         }
+
     }
+
+
+
+
+        class Patient
+        {
+            public string PatientID { get; set; }
+            public string Name { get; set; }
+            public int Age { get; set; }
+            public string Gender { get; set; }
+            public string Complaint { get; set; }
+
+            public Patient(string patientID, string name, int age,
+                           string gender, string complaint)
+            {
+                PatientID = patientID;
+                Name = name;
+                Age = age;
+                Gender = gender;
+                Complaint = complaint;
+            }
+
+        }
 }
