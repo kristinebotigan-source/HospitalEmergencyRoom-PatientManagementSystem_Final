@@ -49,9 +49,30 @@ namespace MediCareHospitalSystem
             return true;
         }
 
+        public void Display()
+        {
+            if (count == 0)
+            {
+                Console.WriteLine("Consultation queue is empty!");
+                return;
+            }
+
+            Console.WriteLine("\n=== CONSULTATION QUEUE ===");
+
+            for (int i = 0; i < count; i++)
+            {
+                int index = (front + i) % items.Length;
+                Console.WriteLine(items[index]);
+            }
+        }
+
+
+
+
         public bool IsEmpty()
         {
             return count == 0;
         }
+
     }
 }

@@ -24,7 +24,7 @@ namespace MediCareHospitalSystem
                 Console.WriteLine("[1] Register New Patient");
                 Console.WriteLine("[2] View Patient Records");
                 Console.WriteLine("[3] Add Patient to Consultation Queue");
-                Console.WriteLine("[4] Process Emergency Patient");
+                Console.WriteLine("[4] Process Next Patient");
                 Console.WriteLine("[5] View Regular Patient Queue");
                 Console.WriteLine("[6] View Doctor Action History");
                 Console.WriteLine("[7] Search Patient by ID");
@@ -54,12 +54,15 @@ namespace MediCareHospitalSystem
                         AddToConsultationQueue();
                         break;
 
+
                     case 4:
-                        Console.WriteLine("Emergency Processing feature is not available yet.");
+                        ProcessNextPatient();
                         break;
 
+
                     case 5:
-                        Console.WriteLine("Regular Patient Queue feature is not available yet.");
+                        Console.WriteLine("\n=== REGULAR PATIENT QUEUE ===");
+                        consultationQueue.Display();
                         break;
 
                     case 6:
@@ -140,13 +143,24 @@ namespace MediCareHospitalSystem
             Console.Write("Enter Illness or Complaint: ");
             string complaint = Console.ReadLine() ?? "";
 
+            Console.Write("Enter Priority (1 = Highest, 2 = Medium, 3 = Lowest): ");
+            
+
             if (string.IsNullOrWhiteSpace(complaint))
             {
                 Console.WriteLine("Complaint cannot be empty!");
                 return;
             }
+            Console.Write("Enter Priority (1 = Highest, 2 = Medium, 3 = Lowest): ");
 
-            Patient newPatient = new Patient(id, name, age, gender, complaint);
+            if (!int.TryParse(Console.ReadLine(), out int priority) ||
+                priority < 1 || priority > 3)
+            {
+                Console.WriteLine("Please enter priority 1, 2, or 3.");
+                return;
+            }
+
+            Patient newPatient = new Patient(id, name, age, gender, complaint, priority);
 
             patients[patientCount] = newPatient;
             patientCount++;
@@ -161,6 +175,8 @@ namespace MediCareHospitalSystem
             Console.WriteLine("Complaint: " + complaint);
             Console.WriteLine("========================================");
         }
+
+
         static void ManageDoctorHistory()
         {
             int choice;
@@ -213,6 +229,8 @@ namespace MediCareHospitalSystem
 
             } while (choice != 5);
         }
+
+
 
         static void ViewPatientRecords()
         {
@@ -272,6 +290,24 @@ namespace MediCareHospitalSystem
             Console.WriteLine("Patient ID not found.");
         }
 
+
+        static void ProcessNextPatient()
+        {
+            Console.WriteLine("\n=== PROCESS NEXT PATIENT ===");
+
+            if (consultationQueue.Dequeue(out Patient patient))
+            {
+                Console.WriteLine("Patient successfully processed!");
+                Console.WriteLine("Patient ID: " + patient.PatientID);
+                Console.WriteLine("Patient Name: " + patient.Name);
+            }
+            else
+            {
+                Console.WriteLine("No patients waiting in the queue.");
+            }
+        }
+
+
         static void SearchPatientByID()
         {
             Console.Write("Enter Patient ID: ");
@@ -300,25 +336,10 @@ namespace MediCareHospitalSystem
                 Console.WriteLine("Patient ID not found.");
             }
         }
-        class Patient
-        {
-            public string PatientID { get; set; }
-            public string Name { get; set; }
-            public int Age { get; set; }
-            public string Gender { get; set; }
-            public string Complaint { get; set; }
-
-            public Patient(string patientID, string name, int age,
-                           string gender, string complaint)
-            {
-                PatientID = patientID;
-                Name = name;
-                Age = age;
-                Gender = gender;
-                Complaint = complaint;
-            }
-
-        }
+        
     }
 }
+
+     
+   
 
