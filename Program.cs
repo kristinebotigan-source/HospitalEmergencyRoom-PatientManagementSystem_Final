@@ -8,6 +8,7 @@ namespace MediCareHospitalSystem
         static Patient[] patients = new Patient[100];
         static int patientCount = 0;
         static MyStack doctorHistory = new MyStack(100);
+        static MyQueue<Patient> consultationQueue = new MyQueue<Patient>(100);
 
         static void Main(string[] args)
         {
@@ -50,7 +51,7 @@ namespace MediCareHospitalSystem
                         break;
 
                     case 3:
-                        Console.WriteLine("Consultation Queue feature is not available yet.");
+                        AddToConsultationQueue();
                         break;
 
                     case 4:
@@ -237,6 +238,38 @@ namespace MediCareHospitalSystem
             }
 
             Console.WriteLine("\nTotal Patients: " + patientCount);
+        }
+
+        static void AddToConsultationQueue()
+        {
+            Console.WriteLine("\n=== ADD PATIENT TO CONSULTATION QUEUE ===");
+
+            if (patientCount == 0)
+            {
+                Console.WriteLine("No registered patients found.");
+                return;
+            }
+
+            Console.Write("Enter Patient ID: ");
+            string id = Console.ReadLine() ?? "";
+
+            for (int i = 0; i < patientCount; i++)
+            {
+                if (patients[i].PatientID == id)
+                {
+                    bool added = consultationQueue.Enqueue(patients[i]);
+
+                    if (added)
+                    {
+                        Console.WriteLine("Patient successfully added to consultation queue!");
+                        Console.WriteLine("Patient Name: " + patients[i].Name);
+                    }
+
+                    return;
+                }
+            }
+
+            Console.WriteLine("Patient ID not found.");
         }
 
         static void SearchPatientByID()
