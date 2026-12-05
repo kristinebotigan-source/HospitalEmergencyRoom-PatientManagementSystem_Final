@@ -46,7 +46,7 @@ namespace MediCareHospitalSystem
                         break;
 
                     case 2:
-                        Console.WriteLine("Patient Records feature is not available yet.");
+                        ViewPatientRecords();
                         break;
 
                     case 3:
@@ -213,7 +213,34 @@ namespace MediCareHospitalSystem
             } while (choice != 5);
         }
 
-    }
+        static void ViewPatientRecords()
+        {
+            Console.WriteLine("\n==================================");
+            Console.WriteLine("        PATIENT RECORDS");
+            Console.WriteLine("==================================");
+
+            if (patientCount == 0)
+            {
+                Console.WriteLine("No patient records found.");
+                return;
+            }
+
+            for (int i = 0; i < patientCount; i++)
+            {
+                Console.WriteLine("\n------------------------------");
+                Console.WriteLine("Patient ID: " + patients[i].PatientID);
+                Console.WriteLine("Name: " + patients[i].Name);
+                Console.WriteLine("Age: " + patients[i].Age);
+                Console.WriteLine("Gender: " + patients[i].Gender);
+                Console.WriteLine("Complaint: " + patients[i].Complaint);
+                Console.WriteLine("------------------------------");
+            }
+
+            Console.WriteLine("\nTotal Patients: " + patientCount);
+        }
+
+
+
 
 
 
@@ -237,4 +264,6 @@ namespace MediCareHospitalSystem
             }
 
         }
+    }
 }
+
